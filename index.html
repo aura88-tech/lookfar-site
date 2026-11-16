@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LookFar for Garmin</title>
-<meta name="description" content="LookFar is a free Connect IQ app for Garmin watches: 20-20-20 eye breaks. During your active hours it buzzes every 20 minutes and offers a short eye-rest break.">
+<meta name="description" content="LookFar is a free Connect IQ app for Garmin watches that helps you make short eye-rest breaks a habit: during your active hours it buzzes and offers a quick break to look far.">
+<link rel="canonical" href="https://lookfarapp.com/">
 <link rel="icon" href="logo.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -113,6 +114,17 @@ nav .links a{color:var(--muted);text-decoration:none}
 .rate button:hover{border-color:var(--signal)}
 @media (max-width:640px){.try{grid-template-columns:1fr}.dial{margin-inline:auto}}
 
+/* idea */
+.idea{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.idea p{color:var(--muted);max-width:52ch}
+.anchors{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.anchors li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.anchors b{display:block;font-family:var(--display);font-weight:600}
+.anchors span{color:var(--muted);font-size:.95rem}
+.studies{margin-top:28px;font-size:.9rem;color:var(--muted);max-width:62ch}
+.studies a{white-space:nowrap}
+@media (max-width:780px){.idea{grid-template-columns:1fr}}
+
 /* install + faq */
 .install{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .install ul{margin:16px 0 0;padding-left:18px;color:var(--muted)}
@@ -124,8 +136,6 @@ summary::after{content:"+";color:var(--horizon);font-family:var(--mono)}
 details[open] summary::after{content:"–"}
 details p{color:var(--muted);margin:10px 0 0;max-width:62ch}
 @media (max-width:780px){.install{grid-template-columns:1fr}}
-</head>
-<body>
 
 footer{padding-block:40px 56px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:var(--muted);font-size:.92rem}
 footer .mono{font-family:var(--mono);user-select:all}
@@ -133,18 +143,20 @@ footer .mono{font-family:var(--mono);user-select:all}
 
 @media (prefers-reduced-motion: reduce){.ring{animation:none}.ring:nth-child(2){opacity:.4;transform:scale(1.2)}.dial .fg{transition:none}}
 </style>
+</head>
+<body>
 
 <div class="wrap">
   <nav>
     <a class="logo" href="#top"><img src="logo.webp" alt="" width="34" height="34">LookFar</a>
-    <div class="links"><a href="#how">How it works</a><a href="#faq">FAQ</a><a class="keep" href="#install">Install</a></div>
+    <div class="links"><a href="#how">How it works</a><a href="#idea">Why a habit</a><a href="#faq">FAQ</a><a class="keep" href="#install">Install</a></div>
   </nav>
 
   <header class="hero" id="top">
     <div>
       <span class="eyebrow">Connect IQ app · free</span>
       <h1>Your watch reminds you to <em>look far.</em></h1>
-      <p>Every 20 minutes during your active hours, the 20-20-20 way, LookFar buzzes and offers a quick eye break. Say yes, follow a 20–40 second exercise on your wrist, then go back to work. Made for screen-heavy days, when your eyes feel tired or strained.</p>
+      <p>Looking far now and then works best as a habit, not a chore. During your active hours LookFar buzzes and offers a quick eye break. Say yes, follow a 20–40 second exercise on your wrist, then go back to work. Made for screen-heavy days, when your eyes feel tired or strained.</p>
       <div class="ctas">
         <a class="btn" href="https://apps.garmin.com/en-US/apps/b9e480a3-38e2-4b7f-b9ad-464b3f1aca8e">Get it on Connect IQ</a>
         <button class="btn ghost" id="tryJump" type="button">Try a break now</button>
@@ -163,10 +175,27 @@ footer .mono{font-family:var(--mono);user-select:all}
   <span class="eyebrow">How it works</span>
   <h2>Three steps, and you don't need your phone.</h2>
   <div class="steps">
-    <div class="step"><span class="k">01 · set</span><h3>Pick your active hours</h3><p>Reminders come only inside the hours you set. Choose how often: every 15, 20, 30, 45 minutes, 1, 1.5 or 2 hours. The default is every 20 minutes, the 20-20-20 habit.</p></div>
+    <div class="step"><span class="k">01 · set</span><h3>Pick your active hours</h3><p>Reminders come only inside the hours you set. Choose how often: every 15, 20, 30, 45 minutes, 1, 1.5 or 2 hours. The default is every 20 minutes: easy to remember, and often enough to become a habit.</p></div>
     <div class="step"><span class="k">02 · buzz</span><h3>Feel the buzz, take the break</h3><p>The watch vibrates and asks: time for a quick eye break? Say yes, and a 20–40 second exercise runs with a countdown: blink reset, distance focus or eye movement.</p></div>
     <div class="step"><span class="k">03 · check in</span><h3>Check in once a day</h3><p>Five minutes after your active hours end, the watch offers three quick questions about your eyes and your screen day. It's optional and takes a few taps.</p></div>
   </div>
+</div></section>
+
+<section id="idea"><div class="wrap">
+  <span class="eyebrow">A habit, not a rule</span>
+  <h2>Near, far, near, far. All day long.</h2>
+  <div class="idea" style="margin-top:28px">
+    <div>
+      <p>Every eye-rest routine comes down to one idea: your eyes spend hours on something close, so give them frequent moments to look into the distance. How often you do it matters more than the exact numbers.</p>
+      <p>Most people drop eye exercises after a few days, because they're boring. So LookFar keeps each break short and lets your watch do the remembering. The goal is that looking far becomes something you just do, between the buzzes too.</p>
+    </div>
+    <ul class="anchors">
+      <li><b>At the window</b><span>Ten seconds on the farthest thing you can see, then back.</span></li>
+      <li><b>Standing up from your desk</b><span>Move your gaze from the floor to the far side of the room.</span></li>
+      <li><b>Waiting for the lift or the kettle</b><span>Look around the room instead of at your phone.</span></li>
+    </ul>
+  </div>
+  <p class="studies"><b>What studies say.</b> In lab and workplace studies, frequent short breaks during screen work went together with less reported eye strain (<a href="https://doi.org/10.1080/001401300184297">Galinsky et al., 2000</a>; <a href="https://doi.org/10.1016/j.exer.2025.110463">Redondo et al., 2025</a>). The evidence for the exact 20-20-20 numbers is mixed (<a href="https://doi.org/10.1097/OPX.0000000000001971">Johnson &amp; Rosenfield, 2023</a>), and in one study the effect of break reminders faded a week after they stopped (<a href="https://doi.org/10.1016/j.clae.2022.101744">Talens-Estarelles et al., 2023</a>). That's why LookFar is built around a daily habit, not a rule.</p>
 </div></section>
 
 <section><div class="wrap habit">
@@ -223,7 +252,7 @@ footer .mono{font-family:var(--mono);user-select:all}
   <h2>Before you install</h2>
   <div class="faq">
     <details><summary>Does it help?</summary><p>LookFar reminds you to take an eye-rest break and walks you through a short 20–40 second exercise on your Garmin watch. It&rsquo;s made for screen-heavy days when your eyes feel tired or strained. We don&rsquo;t promise any outcome for your eyes or health: it&rsquo;s a reminder and an exercise timer. Try it and tell us what doesn&rsquo;t work for you.</p></details>
-    <details><summary>Why 20-20-20?</summary><p>20-20-20 is a simple habit for screen-heavy days: every 20 minutes, look at something far away (about 20 feet, or 6 meters) for 20 seconds. LookFar supports it by reminding you every 20 minutes by default, and its Distance Focus exercise is all about looking into the distance. You can change the interval anytime. We don&rsquo;t promise any outcome from the habit: LookFar just reminds you to take the break.</p></details>
+    <details><summary>Is this the 20-20-20 rule?</summary><p>Partly. 20-20-20 is a well-known rule of thumb: every 20 minutes, look at something about 20 feet (6 metres) away for 20 seconds. LookFar uses 20 minutes as the default because it&rsquo;s easy to remember, and its Distance Focus exercise is all about looking far. But research on the exact numbers is mixed, and what seems to matter is taking short breaks often. So pick the interval you will actually keep, and change it anytime. We don&rsquo;t promise any outcome: LookFar reminds you to take the break and helps you keep the habit.</p></details>
     <details><summary>Will it buzz during my meetings?</summary><p>It buzzes only inside the active hours you set. In this version it doesn&rsquo;t detect meetings. If a buzz comes at a bad moment, answer No. The Today screen shows it as skipped, not missed.</p></details>
     <details><summary>Which watches does it support?</summary><p>The main current Garmin models that support Connect IQ apps. The full list is on the <a href="https://apps.garmin.com/en-US/apps/b9e480a3-38e2-4b7f-b9ad-464b3f1aca8e">store page</a>.</p></details>
     <details><summary>Does it use my heart rate or other sensors?</summary><p>No. LookFar uses only a timer and vibration. It doesn't depend on your movement, sleep or workouts.</p></details>
