@@ -84,7 +84,7 @@ nav .links a{color:var(--muted);text-decoration:none}
 .streak b{font-family:var(--display);font-size:3.4rem;line-height:1;font-variant-numeric:tabular-nums}
 .habit .panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
 /* watch-face heat map: copies the app's "Today" screen. Colours are the app's own and stay fixed in both themes */
-.face{--done:#5cb85c;--skip:#d9534f;--miss:#8a8a8a;--empty:#2a2a2a;
+.face{--ahead:#B6FF3B;--done:#1E7B34;--skip:#E5484D;--miss:#7A7A7A;--empty:#202020;
   width:min(380px,100%);aspect-ratio:1;margin-inline:auto;border-radius:50%;background:#000;border:10px solid var(--bezel);
   box-shadow:0 18px 40px rgb(10 30 40 / .25);display:flex;flex-direction:column;align-items:center;justify-content:center;
   color:#fff;font-family:"Roboto","Helvetica Neue",Arial,sans-serif;font-size:clamp(.8rem,3.6vw,1.1rem);line-height:1.25;padding:0 11%}
@@ -92,9 +92,9 @@ nav .links a{color:var(--muted);text-decoration:none}
 .face .hrs,.face .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;width:100%}
 .face .hrs span{color:#bdbdbd;grid-column:span 3}
 .face .grid span{aspect-ratio:1;border-radius:3px;background:var(--empty)}
-.face .ok{background:var(--done)!important}.face .sk{background:var(--skip)!important}.face .ms{background:var(--miss)!important}
+.face .ah{background:var(--ahead)!important}.face .ok{background:var(--done)!important}.face .sk{background:var(--skip)!important}.face .ms{background:var(--miss)!important}
 .face .sum{margin-top:5%;text-align:center}
-.face .g{color:var(--done)}.face .r{color:var(--skip)}.face .m{color:var(--miss)}
+.face .a{color:var(--ahead)}.face .g{color:#3fae5c}.face .r{color:var(--skip)}.face .m{color:var(--miss)}
 .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:18px;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 @media (max-width:780px){.habit{grid-template-columns:1fr}}
@@ -125,6 +125,42 @@ nav .links a{color:var(--muted);text-decoration:none}
 .studies a{white-space:nowrap}
 @media (max-width:780px){.idea{grid-template-columns:1fr}}
 
+/* beat the reminder */
+.beat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.beat p{color:var(--muted);max-width:46ch}
+.beat .kicker{font-family:var(--display);font-weight:600;font-size:1.25rem;color:var(--ink);margin-top:18px}
+.race{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.race .clock{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.race .clock b{font-family:var(--display);font-size:2.4rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.track{position:relative;height:14px;border-radius:999px;background:var(--cell);margin:14px 0 6px;overflow:hidden}
+.track .win{position:absolute;top:0;bottom:0;right:0;width:25%;background:#B6FF3B;opacity:.55}
+.track .fill{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--horizon)}
+.track .head{position:absolute;top:-3px;width:4px;height:20px;border-radius:2px;background:var(--ink);left:0}
+.race .marks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.race .status{min-height:3em;margin:14px 0 12px;font-size:.98rem}
+.race .tally{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px;min-height:18px}
+.race .tally i{width:18px;height:18px;border-radius:4px;display:inline-block}
+.race.buzz{animation:buzz .12s linear 6}
+@keyframes buzz{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media (max-width:780px){.beat{grid-template-columns:1fr}}
+
+/* finale smiley */
+.finale{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:44px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.finale .watchsm{width:150px;aspect-ratio:1;border-radius:50%;border:9px solid var(--bezel);box-shadow:0 14px 30px rgb(10 30 40 / .22);overflow:hidden;background:#000}
+.finale .watchsm .sm{width:100%;height:100%;display:block}
+.finale .watchsm .happy{animation:blinkface 3s steps(1) infinite}
+@keyframes blinkface{0%{opacity:0}66.6%{opacity:1}100%{opacity:1}}
+.finale h3{margin-bottom:8px}
+.finale p{margin:0;color:var(--muted);max-width:52ch}
+@media (max-width:560px){.finale{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.sm{position:relative}
+.sm img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.dial .sm{position:absolute;inset:6%;display:none}
+.dial.finale-on .sm{display:block}
+.dial.finale-on .mid{display:none}
+.dial .sm .happy{opacity:0}
+.dial.finale-on.smile .sm .happy{opacity:1}
+
 /* install + faq */
 .install{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .install ul{margin:16px 0 0;padding-left:18px;color:var(--muted)}
@@ -141,7 +177,7 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);display:flex;fle
 footer .mono{font-family:var(--mono);user-select:all}
 .demo-tag{font-family:var(--mono);font-size:.7rem;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:2px 6px}
 
-@media (prefers-reduced-motion: reduce){.ring{animation:none}.ring:nth-child(2){opacity:.4;transform:scale(1.2)}.dial .fg{transition:none}}
+@media (prefers-reduced-motion: reduce){.finale .watchsm .happy{animation:none;opacity:1}.race.buzz{animation:none}.ring{animation:none}.ring:nth-child(2){opacity:.4;transform:scale(1.2)}.dial .fg{transition:none}}
 </style>
 </head>
 <body>
@@ -176,9 +212,13 @@ footer .mono{font-family:var(--mono);user-select:all}
   <h2>Three steps, and you don't need your phone.</h2>
   <div class="steps">
     <div class="step"><span class="k">01 · set</span><h3>Pick your active hours</h3><p>Reminders come only inside the hours you set. Choose how often: every 15, 20, 30, 45 minutes, 1, 1.5 or 2 hours. The default is every 20 minutes: easy to remember, and often enough to become a habit.</p></div>
-    <div class="step"><span class="k">02 · buzz</span><h3>Feel the buzz, take the break</h3><p>The watch vibrates and asks: time for a quick eye break? Say yes, and a 20–40 second exercise runs with a countdown: blink reset, distance focus or eye movement.</p></div>
+    <div class="step"><span class="k">02 · buzz</span><h3>Feel the buzz, take the break</h3><p>The watch vibrates and asks: time for a quick eye break? Say yes, and a 20–40 second exercise runs with a countdown: blink reset, distance focus or eye movement. It ends with a smile: the whole screen turns into a pixel face, and you squeeze your eyelids tight together.</p></div>
     <div class="step"><span class="k">03 · check in</span><h3>Check in once a day</h3><p>Five minutes after your active hours end, the watch offers three quick questions about your eyes and your screen day. It's optional and takes a few taps.</p></div>
   </div>
+  <figure class="finale" style="margin-inline:0">
+    <div class="watchsm"><span class="sm" role="img" aria-label="The exercise finale on the watch: a pixel smiley squeezes its eyes shut, then opens them and smiles"><img src="smiley-squeeze.png" alt=""><img class="happy" src="smiley-happy.png" alt=""></span></div>
+    <figcaption><h3>Every exercise ends with a smile</h3><p>For the last 3 seconds the whole screen becomes a pixel smiley. It squeezes its eyes shut, and you squeeze yours with it. Then it opens them and smiles, and you&rsquo;re back to work.</p></figcaption>
+  </figure>
 </div></section>
 
 <section id="idea"><div class="wrap">
@@ -198,21 +238,39 @@ footer .mono{font-family:var(--mono);user-select:all}
   <p class="studies"><b>What studies say.</b> In lab and workplace studies, frequent short breaks during screen work went together with less reported eye strain (<a href="https://doi.org/10.1080/001401300184297">Galinsky et al., 2000</a>; <a href="https://doi.org/10.1016/j.exer.2025.110463">Redondo et al., 2025</a>). The evidence for the exact 20-20-20 numbers is mixed (<a href="https://doi.org/10.1097/OPX.0000000000001971">Johnson &amp; Rosenfield, 2023</a>), and in one study the effect of break reminders faded a week after they stopped (<a href="https://doi.org/10.1016/j.clae.2022.101744">Talens-Estarelles et al., 2023</a>). That's why LookFar is built around a daily habit, not a rule.</p>
 </div></section>
 
+<section id="beat"><div class="wrap beat">
+  <div>
+    <span class="eyebrow">New · beat the reminder</span>
+    <h2>Get there before the buzz.</h2>
+    <p>Feel like a break a little early? Open LookFar up to 5 minutes before the next reminder, and the exercise starts at once. The watch skips that reminder, and the break lights up in bright lime on your stats. Ahead breaks count toward your streak, just like regular ones.</p>
+    <p class="kicker">The best reminder is the one you didn&rsquo;t need.</p>
+    <p>That&rsquo;s what a habit looks like: more lime, fewer buzzes.</p>
+  </div>
+  <div class="race" id="race" aria-live="polite">
+    <div class="clock"><span>next reminder in</span><b id="raceT">20:00</b></div>
+    <div class="track" aria-hidden="true"><span class="fill" id="raceFill"></span><span class="win"></span><span class="head" id="raceHead"></span></div>
+    <div class="marks"><span>last break</span><span>5 min window</span><span>buzz</span></div>
+    <div class="status" id="raceMsg">Demo: 20 minutes pass in 20 seconds. Try to open LookFar inside the lime window.</div>
+    <div class="ctas"><button class="btn" id="raceGo" type="button">Open LookFar</button><button class="btn ghost" id="raceReset" type="button">New round</button></div>
+    <div class="tally" id="raceTally" aria-label="Your breaks in this demo"></div>
+  </div>
+</div></section>
+
 <section><div class="wrap habit">
   <div>
     <span class="eyebrow">Your day on the wrist</span>
     <h2>See the habit form.</h2>
-    <p>Open <b>Today</b> on the watch: every break of the work day is a square. Green is done, red is skipped, grey is missed. Below it you see how much you did and your current streak.</p>
+    <p>Open <b>Statistics</b> on the watch: every reminder of the day is a square. Lime is a break you took before the reminder, green is done, red is started but stopped, grey is no answer. Below it you see how much you did and your current streak. Swipe back through the last 30 days.</p>
     <p>Nothing to sync, and nothing to sign up for.</p>
   </div>
   <figure style="margin:0">
-    <div class="face" role="img" aria-label="Today screen on the watch: 21 breaks done, 3 skipped, 3 missed, 77 percent done, streak 1">
+    <div class="face" role="img" aria-label="Statistics screen on the watch: 7 ahead, 14 done, 3 skipped, 3 missed, 77 percent done, streak 6">
       <div class="day">&lt; Today</div>
       <div class="hrs"><span>9</span><span>12</span><span>15</span><span>18</span></div>
       <div class="grid" id="heat"></div>
-      <div class="sum"><span class="g">21 done</span> <span class="r">3 skip</span> <span class="m">3 miss</span><br>77% done&nbsp;&nbsp; streak 1</div>
+      <div class="sum"><span class="a">7 ahead</span>&nbsp; <span class="g">14 done</span><br><span class="r">3 skip</span>&nbsp; <span class="m">3 miss</span><br>77% done&nbsp;&nbsp; streak 6</div>
     </div>
-    <div class="legend"><span><i style="background:#5cb85c"></i>done</span><span><i style="background:#d9534f"></i>skipped</span><span><i style="background:#8a8a8a"></i>missed</span><span class="demo-tag">example day</span></div>
+    <div class="legend"><span><i style="background:#B6FF3B"></i>ahead</span><span><i style="background:#1E7B34"></i>done</span><span><i style="background:#E5484D"></i>stopped</span><span><i style="background:#7A7A7A"></i>no answer</span><span class="demo-tag">example day</span></div>
   </figure>
 </div></section>
 
@@ -220,15 +278,16 @@ footer .mono{font-family:var(--mono);user-select:all}
   <div>
     <span class="eyebrow">Try it here</span>
     <h2>Take one break right now.</h2>
-    <p>Press start, then look at something at least 6 metres (20 feet) away: a window, a far wall, a tree outside. Come back when the ring closes.</p>
+    <p>Press start, then look at something at least 6 metres (20 feet) away: a window, a far wall, a tree outside. When the ring closes, squeeze your eyelids tight with the smiley, then relax.</p>
     <div class="ctas"><button class="btn" id="start" type="button">Start 20-second break</button></div>
     <div class="rate" id="rate" hidden aria-label="How much eye discomfort do you feel now?">
       <span class="note" style="width:100%">Like the evening check-in on the watch: how much eye discomfort do you feel now?</span>
       <button type="button">0 · none</button><button type="button">1 · mild</button><button type="button">2 · moderate</button><button type="button">3 · strong</button><button type="button">4 · very strong</button>
     </div>
   </div>
-  <div class="dial" aria-live="polite">
+  <div class="dial" id="dial" aria-live="polite">
     <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="arc" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg>
+    <span class="sm" aria-hidden="true"><img src="smiley-squeeze.png" alt=""><img class="happy" src="smiley-happy.png" alt=""></span>
     <div class="mid"><span class="num" id="num">20</span><span class="msg" id="msg">seconds, looking far</span></div>
   </div>
 </div></section>
@@ -253,7 +312,7 @@ footer .mono{font-family:var(--mono);user-select:all}
   <div class="faq">
     <details><summary>Does it help?</summary><p>LookFar reminds you to take an eye-rest break and walks you through a short 20–40 second exercise on your Garmin watch. It&rsquo;s made for screen-heavy days when your eyes feel tired or strained. We don&rsquo;t promise any outcome for your eyes or health: it&rsquo;s a reminder and an exercise timer. Try it and tell us what doesn&rsquo;t work for you.</p></details>
     <details><summary>Is this the 20-20-20 rule?</summary><p>Partly. 20-20-20 is a well-known rule of thumb: every 20 minutes, look at something about 20 feet (6 metres) away for 20 seconds. LookFar uses 20 minutes as the default because it&rsquo;s easy to remember, and its Distance Focus exercise is all about looking far. But research on the exact numbers is mixed, and what seems to matter is taking short breaks often. So pick the interval you will actually keep, and change it anytime. We don&rsquo;t promise any outcome: LookFar reminds you to take the break and helps you keep the habit.</p></details>
-    <details><summary>Will it buzz during my meetings?</summary><p>It buzzes only inside the active hours you set. In this version it doesn&rsquo;t detect meetings. If a buzz comes at a bad moment, answer No. The Today screen shows it as skipped, not missed.</p></details>
+    <details><summary>Will it buzz during my meetings?</summary><p>It buzzes only inside the active hours you set. In this version it doesn&rsquo;t detect meetings. If a buzz comes at a bad moment, answer No and nothing else happens. On your stats it shows as a grey square. Know a meeting is coming? Take your break a few minutes early and beat the reminder.</p></details>
     <details><summary>Which watches does it support?</summary><p>The main current Garmin models that support Connect IQ apps. The full list is on the <a href="https://apps.garmin.com/en-US/apps/b9e480a3-38e2-4b7f-b9ad-464b3f1aca8e">store page</a>.</p></details>
     <details><summary>Does it use my heart rate or other sensors?</summary><p>No. LookFar uses only a timer and vibration. It doesn't depend on your movement, sleep or workouts.</p></details>
     <details><summary>Is it free?</summary><p>Yes, LookFar is free, with no ads and no account. A paid version may come later.</p></details>
@@ -272,21 +331,38 @@ footer .mono{font-family:var(--mono);user-select:all}
   // hero countdown
   let h=18;const hn=document.getElementById('heroN');setInterval(()=>{h=h<=0?18:h-1;hn.textContent=h},1000);
 
-  // example day, same as the app screenshot: 4 rows × 12 hourly columns (9–20); o done, s skip, m miss, . not yet
-  const rows=['oomoooo.....','oooomos.....','moosooo.....','osoooo......'];
-  const heat=document.getElementById('heat');const cls={o:'ok',s:'sk',m:'ms','.':''};
+  // example day in the app's Statistics layout: 4 rows × 12 hourly columns (9–20); a ahead, o done, s stopped, m no answer, . not yet
+  const rows=['oomoaoo.....','oaoomos.....','moosaoa.....','osoaaa......'];
+  const heat=document.getElementById('heat');const cls={a:'ah',o:'ok',s:'sk',m:'ms','.':''};
   rows.forEach(r=>[...r].forEach(ch=>{const e=document.createElement('span');e.className=cls[ch];heat.appendChild(e);}));
 
   // try-a-break
   const start=document.getElementById('start'),num=document.getElementById('num'),msg=document.getElementById('msg'),arc=document.getElementById('arc'),rate=document.getElementById('rate');
-  const C=276.5;let t=null;
+  const C=276.5;let t=null,ft=null;const dial=document.getElementById('dial');
   function run(){
-    clearInterval(t);rate.hidden=true;let n=20;num.textContent=n;msg.textContent='look at something far away';arc.style.strokeDashoffset=0;start.textContent='Restart';
+    clearInterval(t);clearTimeout(ft);dial.classList.remove('finale-on','smile');rate.hidden=true;let n=20;num.textContent=n;msg.textContent='look at something far away';arc.style.strokeDashoffset=0;start.textContent='Restart';
     t=setInterval(()=>{n--;num.textContent=Math.max(n,0);arc.style.strokeDashoffset=C*(1-n/20);
-      if(n<=0){clearInterval(t);num.textContent='✓';msg.textContent='done. back to work';rate.hidden=false;start.textContent='Another break';}},1000);
+      if(n<=0){clearInterval(t);dial.classList.add('finale-on');msg.textContent='squeeze your eyelids tight';
+        ft=setTimeout(()=>{dial.classList.add('smile');ft=setTimeout(()=>{dial.classList.remove('finale-on','smile');num.textContent='✓';msg.textContent='done. back to work';rate.hidden=false;start.textContent='Another break';},1000);},2000);}},1000);
   }
   start.addEventListener('click',run);
   document.getElementById('tryJump').addEventListener('click',()=>{document.getElementById('try').scrollIntoView({behavior:'smooth'});run();});
+  // beat the reminder: 20 demo seconds = 20 minutes; the last 5 are the ahead window
+  const go=document.getElementById('raceGo'),reset=document.getElementById('raceReset'),rT=document.getElementById('raceT'),rMsg=document.getElementById('raceMsg'),
+        fill=document.getElementById('raceFill'),head=document.getElementById('raceHead'),tally=document.getElementById('raceTally'),race=document.getElementById('race');
+  const TOTAL=20000;let t0=0,raf=0,over=false;
+  const fmt=ms=>{const s=Math.max(0,Math.ceil((TOTAL-ms)/1000*60));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+  function cell(c){const i=document.createElement('i');i.style.background=c;tally.appendChild(i);if(tally.children.length>12)tally.firstChild.remove();}
+  function tick(){const e=performance.now()-t0;const f=Math.min(e/TOTAL,1);fill.style.width=(f*100)+'%';head.style.left='calc('+(f*100)+'% - 2px)';rT.textContent=fmt(e);
+    if(f>=1){over=true;race.classList.remove('buzz');void race.offsetWidth;race.classList.add('buzz');rMsg.textContent='Bzz. "Time for a quick eye break?" You took it when asked: a green square. Not bad. Next round, try to beat it.';cell('#1E7B34');go.disabled=true;return;}
+    raf=requestAnimationFrame(tick);}
+  function round(){cancelAnimationFrame(raf);over=false;go.disabled=false;t0=performance.now();rMsg.textContent='Demo: 20 minutes pass in 20 seconds. Try to open LookFar inside the lime window.';tick();}
+  go.addEventListener('click',()=>{if(over)return;const e=performance.now()-t0;
+    if(e<TOTAL*0.75){const m=Math.ceil((TOTAL*.75-e)/1000);rMsg.textContent='A bit early: the window opens 5 minutes before the buzz. About '+m+' more minute'+(m>1?'s':'')+'.';return;}
+    cancelAnimationFrame(raf);over=true;go.disabled=true;rMsg.innerHTML='<b>You beat the reminder.</b> The exercise starts right away, this buzz is skipped, and the square turns lime.';cell('#B6FF3B');});
+  reset.addEventListener('click',round);
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){round();io.disconnect();}},{threshold:.4});io.observe(race);}else round();
+
   rate.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{rate.hidden=true;msg.textContent='thanks, noted';}));
 })();
 </script>
