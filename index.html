@@ -212,12 +212,12 @@ footer .mono{font-family:var(--mono);user-select:all}
   <h2>Three steps, and you don't need your phone.</h2>
   <div class="steps">
     <div class="step"><span class="k">01 · set</span><h3>Pick your active hours</h3><p>Reminders come only inside the hours you set. Choose how often: every 15, 20, 30, 45 minutes, 1, 1.5 or 2 hours. The default is every 20 minutes: easy to remember, and often enough to become a habit.</p></div>
-    <div class="step"><span class="k">02 · buzz</span><h3>Feel the buzz, take the break</h3><p>The watch vibrates and asks: time for a quick eye break? Say yes, and a 20–40 second exercise runs with a countdown: blink reset, distance focus or eye movement. It ends with a smile: the whole screen turns into a pixel face, and you squeeze your eyelids tight together.</p></div>
+    <div class="step"><span class="k">02 · buzz</span><h3>Feel the buzz, take the break</h3><p>The watch vibrates and asks: time for a quick eye break? Say yes, and a 20–40 second exercise runs with a countdown: blink reset, distance focus or eye movement. It ends with a smile: the whole screen turns into a pixel face, and you squeeze your eyelids tight together. Then the watch tells you when to come back for the next break.</p></div>
     <div class="step"><span class="k">03 · check in</span><h3>Check in once a day</h3><p>Five minutes after your active hours end, the watch offers three quick questions about your eyes and your screen day. It's optional and takes a few taps.</p></div>
   </div>
   <figure class="finale" style="margin-inline:0">
     <div class="watchsm"><span class="sm" role="img" aria-label="The exercise finale on the watch: a pixel smiley squeezes its eyes shut, then opens them and smiles"><img src="smiley-squeeze.png" alt=""><img class="happy" src="smiley-happy.png" alt=""></span></div>
-    <figcaption><h3>Every exercise ends with a smile</h3><p>For the last 3 seconds the whole screen becomes a pixel smiley. It squeezes its eyes shut, and you squeeze yours with it. Then it opens them and smiles, and you&rsquo;re back to work.</p></figcaption>
+    <figcaption><h3>Every exercise ends with a smile</h3><p>For the last 3 seconds the whole screen becomes a pixel smiley. It squeezes its eyes shut, and you squeeze yours with it. Then it opens them and smiles, and the watch shows when to come back: the time of your next break, or of the evening check-in at the end of the day.</p></figcaption>
   </figure>
 </div></section>
 
@@ -288,7 +288,7 @@ footer .mono{font-family:var(--mono);user-select:all}
   <div class="dial" id="dial" aria-live="polite">
     <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="arc" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg>
     <span class="sm" aria-hidden="true"><img src="smiley-squeeze.png" alt=""><img class="happy" src="smiley-happy.png" alt=""></span>
-    <div class="mid"><span class="num" id="num">20</span><span class="msg" id="msg">seconds, looking far</span></div>
+    <div class="mid"><span class="msg" id="pre" hidden>come back at about</span><span class="num" id="num">20</span><span class="msg" id="msg">seconds, looking far</span></div>
   </div>
 </div></section>
 
@@ -313,7 +313,7 @@ footer .mono{font-family:var(--mono);user-select:all}
     <details><summary>Does it help?</summary><p>LookFar reminds you to take an eye-rest break and walks you through a short 20–40 second exercise on your Garmin watch. It&rsquo;s made for screen-heavy days when your eyes feel tired or strained. We don&rsquo;t promise any outcome for your eyes or health: it&rsquo;s a reminder and an exercise timer. Try it and tell us what doesn&rsquo;t work for you.</p></details>
     <details><summary>Is this the 20-20-20 rule?</summary><p>Partly. 20-20-20 is a well-known rule of thumb: every 20 minutes, look at something about 20 feet (6 metres) away for 20 seconds. LookFar uses 20 minutes as the default because it&rsquo;s easy to remember, and its Distance Focus exercise is all about looking far. But research on the exact numbers is mixed, and what seems to matter is taking short breaks often. So pick the interval you will actually keep, and change it anytime. We don&rsquo;t promise any outcome: LookFar reminds you to take the break and helps you keep the habit.</p></details>
     <details><summary>Will it buzz during my meetings?</summary><p>It buzzes only inside the active hours you set. In this version it doesn&rsquo;t detect meetings. If a buzz comes at a bad moment, answer No and nothing else happens. On your stats it shows as a grey square. Know a meeting is coming? Take your break a few minutes early and beat the reminder.</p></details>
-    <details><summary>Which watches does it support?</summary><p>The main current Garmin models that support Connect IQ apps. The full list is on the <a href="https://apps.garmin.com/en-US/apps/b9e480a3-38e2-4b7f-b9ad-464b3f1aca8e">store page</a>.</p></details>
+    <details><summary>Which watches does it support?</summary><p>Venu 3 and Venu 3S, v&iacute;voactive 5 and 6, Forerunner 265, Forerunner 245 and 245 Music, and the AMOLED f&#275;nix 8, 8 Pro, 9, 9 Pro and f&#275;nix E. The full, current list is on the <a href="https://apps.garmin.com/en-US/apps/b9e480a3-38e2-4b7f-b9ad-464b3f1aca8e">store page</a>.</p></details>
     <details><summary>Does it use my heart rate or other sensors?</summary><p>No. LookFar uses only a timer and vibration. It doesn't depend on your movement, sleep or workouts.</p></details>
     <details><summary>Is it free?</summary><p>Yes, LookFar is free, with no ads and no account. A paid version may come later.</p></details>
     <details><summary>Is this a medical app?</summary><p>No. LookFar is a break reminder. It doesn't diagnose or treat anything. If something about your eyes worries you, see an eye care professional.</p></details>
@@ -337,13 +337,13 @@ footer .mono{font-family:var(--mono);user-select:all}
   rows.forEach(r=>[...r].forEach(ch=>{const e=document.createElement('span');e.className=cls[ch];heat.appendChild(e);}));
 
   // try-a-break
-  const start=document.getElementById('start'),num=document.getElementById('num'),msg=document.getElementById('msg'),arc=document.getElementById('arc'),rate=document.getElementById('rate');
+  const start=document.getElementById('start'),num=document.getElementById('num'),msg=document.getElementById('msg'),arc=document.getElementById('arc'),rate=document.getElementById('rate'),pre=document.getElementById('pre');
   const C=276.5;let t=null,ft=null;const dial=document.getElementById('dial');
   function run(){
-    clearInterval(t);clearTimeout(ft);dial.classList.remove('finale-on','smile');rate.hidden=true;let n=20;num.textContent=n;msg.textContent='look at something far away';arc.style.strokeDashoffset=0;start.textContent='Restart';
+    clearInterval(t);clearTimeout(ft);dial.classList.remove('finale-on','smile');rate.hidden=true;pre.hidden=true;let n=20;num.textContent=n;msg.textContent='look at something far away';arc.style.strokeDashoffset=0;start.textContent='Restart';
     t=setInterval(()=>{n--;num.textContent=Math.max(n,0);arc.style.strokeDashoffset=C*(1-n/20);
       if(n<=0){clearInterval(t);dial.classList.add('finale-on');msg.textContent='squeeze your eyelids tight';
-        ft=setTimeout(()=>{dial.classList.add('smile');ft=setTimeout(()=>{dial.classList.remove('finale-on','smile');num.textContent='✓';msg.textContent='done. back to work';rate.hidden=false;start.textContent='Another break';},1000);},2000);}},1000);
+        ft=setTimeout(()=>{dial.classList.add('smile');ft=setTimeout(()=>{dial.classList.remove('finale-on','smile');const nx=new Date(Date.now()+20*60000);pre.hidden=false;num.textContent=String(nx.getHours()).padStart(2,'0')+':'+String(nx.getMinutes()).padStart(2,'0');msg.textContent='for your next break';rate.hidden=false;start.textContent='Another break';},1000);},2000);}},1000);
   }
   start.addEventListener('click',run);
   document.getElementById('tryJump').addEventListener('click',()=>{document.getElementById('try').scrollIntoView({behavior:'smooth'});run();});
