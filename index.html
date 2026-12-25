@@ -54,7 +54,7 @@ nav .links a{color:var(--muted);text-decoration:none}
 .btn{font-family:var(--display);font-weight:600;font-size:1rem;border-radius:999px;padding:14px 22px;border:2px solid var(--ink);background:var(--ink);color:var(--fog);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .btn.ghost{background:transparent;color:var(--ink)}
 .note{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
-@media (max-width:780px){.hero{grid-template-columns:1fr}.hero .stage{order:-1}}
+@media (max-width:780px){.hero{grid-template-columns:1fr}.hero .stage{width:min(220px,70%)}}
 
 /* watch */
 .stage{position:relative;width:min(300px,100%);aspect-ratio:1;margin-inline:auto;display:grid;place-items:center}
@@ -161,6 +161,39 @@ nav .links a{color:var(--muted);text-decoration:none}
 .dial .sm .happy{opacity:0}
 .dial.finale-on.smile .sm .happy{opacity:1}
 
+/* hero facts */
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.facts li{font-family:var(--mono);font-size:.78rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.facts li b{color:var(--horizon);font-weight:600}
+/* beat steps */
+.bsteps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px;counter-reset:b}
+.bsteps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;color:var(--muted)}
+.bsteps li::before{counter-increment:b;content:counter(b);font-family:var(--display);font-weight:700;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.bsteps .lime{background:#B6FF3B;color:#14232b;border-radius:4px;padding:0 4px}
+/* three example days */
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.dayc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.dayc h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dayc h3 span{font-family:var(--mono);font-size:.75rem;font-weight:400;color:var(--muted)}
+.mini{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:12px 0 10px;padding:10px;background:#000;border-radius:10px}
+.mini span{aspect-ratio:1;border-radius:2px;background:#202020}
+.mini .ah{background:#B6FF3B}.mini .ok{background:#1E7B34}.mini .sk{background:#E5484D}.mini .ms{background:#7A7A7A}
+.dayc p{margin:0;font-size:.92rem;color:var(--muted)}
+.dayc .bar{display:flex;height:8px;border-radius:999px;overflow:hidden;margin-top:10px;background:var(--cell)}
+.illus{margin-top:14px;font-size:.85rem;color:var(--muted)}
+@media (max-width:780px){.days{grid-template-columns:1fr}}
+/* challenge */
+.challenge{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:32px}
+.challenge ol{margin:18px 0 22px;padding-left:20px;color:var(--muted)}
+.challenge ol li{margin:6px 0}
+.qr{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.qr img{width:164px;height:164px;border-radius:12px;border:1px solid var(--line);background:#fff;image-rendering:pixelated}
+.qr span{font-family:var(--mono);font-size:.75rem;color:var(--muted);max-width:22ch}
+@media (max-width:780px){.challenge{grid-template-columns:1fr;padding:22px}.challenge .qr{display:none}}
+.watches{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.watches li{font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);border-radius:8px;padding:4px 9px;background:var(--paper)}
+@media (hover:none),(max-width:780px){.install .qr{display:none}}
+
 /* install + faq */
 .install{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .install ul{margin:16px 0 0;padding-left:18px;color:var(--muted)}
@@ -189,19 +222,20 @@ footer .mono{font-family:var(--mono);user-select:all}
 <div class="wrap">
   <nav>
     <a class="logo" href="#top"><img src="logo.webp" alt="" width="34" height="34">LookFar</a>
-    <div class="links"><a href="#how">How it works</a><a href="#idea">Why a habit</a><a href="#faq">FAQ</a><a class="keep" href="#install">Install</a></div>
+    <div class="links"><a href="#beat">Beat the reminder</a><a href="#how">How it works</a><a href="#watches">Watches</a><a href="#faq">FAQ</a><a class="keep" href="#install">Install</a></div>
   </nav>
 
   <header class="hero" id="top">
     <div>
       <span class="eyebrow">Garmin Connect IQ app · free</span>
-      <h1>Your Garmin reminds you to <em>look far.</em></h1>
-      <p>LookFar is a free eye break reminder for Garmin watches, in the spirit of the <span style="white-space:nowrap">20-20-20</span> rule. During your active hours it buzzes and offers a quick eye break. Say yes, follow a 20–40 second eye exercise on your wrist, then go back to work. Made for screen-heavy days, when your eyes feel tired or strained.</p>
+      <h1>Can you remember <em>before your Garmin does?</em></h1>
+      <p>Build the habit of taking eye breaks. LookFar is a free eye break reminder for Garmin watches, in the spirit of the <span style="white-space:nowrap">20-20-20</span> rule: it reminds you when you forget, and tracks the moments you remember on your own.</p>
+      <ul class="facts"><li><b>Free</b> Garmin Connect IQ app</li><li>20–40 second guided eye breaks</li><li>No account, no ads</li></ul>
       <div class="ctas">
-        <a class="btn" href="https://apps.garmin.com/en-US/apps/b9e480a3-38e2-4b7f-b9ad-464b3f1aca8e">Get it on Connect IQ</a>
-        <button class="btn ghost" id="tryJump" type="button">Try a break now</button>
+        <a class="btn" href="https://apps.garmin.com/en-US/apps/b9e480a3-38e2-4b7f-b9ad-464b3f1aca8e" data-ev="hero_install_click">Get it on Connect IQ</a>
+        <button class="btn ghost" id="tryJump" type="button">Try a 20-second break</button>
       </div>
-      <p class="note" style="margin-top:14px">Venu · Forerunner · fēnix · vívoactive · English · free, no account</p>
+      <p class="note" style="margin-top:14px">Venu · Forerunner · fēnix · vívoactive · <a href="#watches" data-ev="compatibility_check">check your watch</a></p>
     </div>
     <div class="stage" aria-hidden="true">
       <span class="ring"></span><span class="ring"></span><span class="ring"></span>
@@ -210,6 +244,70 @@ footer .mono{font-family:var(--mono);user-select:all}
     </div>
   </header>
 </div>
+
+<section id="beat"><div class="wrap beat">
+  <div>
+    <span class="eyebrow">Beat the reminder</span>
+    <h2>The best reminder is the one you no longer need.</h2>
+    <ol class="bsteps">
+      <li><span>Your watch reminds you to take regular eye breaks.</span></li>
+      <li><span>Remember on your own, within five minutes before the next reminder, and the watch skips the buzz. The exercise starts at once.</span></li>
+      <li><span>See your own breaks light up in <span class="lime">lime</span> in your daily statistics. They count toward your streak.</span></li>
+    </ol>
+    <p class="kicker">More lime, fewer buzzes: that&rsquo;s what a habit looks like.</p>
+  </div>
+  <div class="race" id="race" aria-live="polite">
+    <div class="clock"><span>next reminder in</span><b id="raceT">20:00</b></div>
+    <div class="track" aria-hidden="true"><span class="fill" id="raceFill"></span><span class="win"></span><span class="head" id="raceHead"></span></div>
+    <div class="marks"><span>last break</span><span>5 min window</span><span>buzz</span></div>
+    <div class="status" id="raceMsg">Demo: 20 minutes pass in 20 seconds. Try to open LookFar inside the lime window.</div>
+    <div class="ctas"><button class="btn" id="raceGo" type="button">Open LookFar</button><button class="btn ghost" id="raceReset" type="button">New round</button></div>
+    <div class="tally" id="raceTally" aria-label="Your breaks in this demo"></div>
+  </div>
+</div></section>
+
+<section id="stats"><div class="wrap">
+<div class="habit">
+  <div>
+    <span class="eyebrow">Your day on the wrist</span>
+    <h2>Watch the habit form on your wrist.</h2>
+    <p>Open <b>Statistics</b> on the watch: every reminder of the day is a square. Lime is a break you took before the reminder, green is done, red is started but stopped, grey is no answer. Below it you see how much you did and your current streak. Swipe back through the last 30 days.</p>
+    <p>Nothing to sync, and nothing to sign up for.</p>
+  </div>
+  <figure style="margin:0">
+    <div class="face" role="img" aria-label="Statistics screen on the watch: 7 ahead, 14 done, 3 skipped, 3 missed, 77 percent done, streak 6">
+      <div class="day">&lt; Today</div>
+      <div class="hrs"><span>9</span><span>12</span><span>15</span><span>18</span></div>
+      <div class="grid" id="heat"></div>
+      <div class="sum"><span class="a">7 ahead</span>&nbsp; <span class="g">14 done</span><br><span class="r">3 skip</span>&nbsp; <span class="m">3 miss</span><br>77% done&nbsp;&nbsp; streak 6</div>
+    </div>
+    <div class="legend"><span><i style="background:#B6FF3B"></i>ahead</span><span><i style="background:#1E7B34"></i>done</span><span><i style="background:#E5484D"></i>stopped</span><span><i style="background:#7A7A7A"></i>no answer</span><span class="demo-tag">example day</span></div>
+  </figure>
+</div>
+<div class="days" aria-label="Illustrative example: three days of LookFar statistics">
+  <div class="dayc"><h3>Day 1 <span>mostly reminded</span></h3><div class="mini" data-day="oomoooso.ooom.oomoosoomo..ooo...oo.mooo.....oom......."></div><p>The watch does the remembering. Green squares are breaks you took when it buzzed.</p></div>
+  <div class="dayc"><h3>Day 7 <span>more lime</span></h3><div class="mini" data-day="oaomaooa.ooao.oaosooaoma..oao...oa.oaoa.....oao......."></div><p>Some breaks come before the buzz. Each lime square is one reminder you didn&rsquo;t need.</p></div>
+  <div class="dayc"><h3>Day 21 <span>mostly your own</span></h3><div class="mini" data-day="aaoaaaoa.aaao.aaoamaoaaa..aaa...aa.aoaa.....aaa......."></div><p>Most breaks are yours. The watch is the backup, not the boss.</p></div>
+</div>
+<p class="illus"><span class="demo-tag">illustrative example</span> Not real user data and not a promise: everyone&rsquo;s pace is different, and there&rsquo;s no fixed number of days. Your own days are on the watch.</p>
+</div></section>
+
+<section id="challenge"><div class="wrap">
+  <div class="challenge">
+    <div>
+      <span class="eyebrow">A seven-day challenge</span>
+      <h2>Can you beat your Garmin in seven days?</h2>
+      <ol>
+        <li>Install LookFar and turn it on for your working hours.</li>
+        <li>Take the breaks it asks for, and try to get there first.</li>
+        <li>On day seven, compare your statistics with day one: how often did you remember before the reminder?</li>
+        <li>Tell me how it went: <span class="mono">lookfar@aura88.tech</span>. I read every message.</li>
+      </ol>
+      <div class="ctas"><a class="btn" href="https://apps.garmin.com/en-US/apps/b9e480a3-38e2-4b7f-b9ad-464b3f1aca8e" data-ev="challenge_install_click">Start the challenge: get LookFar</a></div>
+    </div>
+    <div class="qr"><img src="store-qr.svg" alt="QR code linking to LookFar on the Connect IQ Store" width="164" height="164" loading="lazy"><span>On a computer? Scan to open the store on your phone.</span></div>
+  </div>
+</div></section>
 
 <section id="how"><div class="wrap">
   <span class="eyebrow">How it works</span>
@@ -242,41 +340,7 @@ footer .mono{font-family:var(--mono);user-select:all}
   <p class="studies"><b>What studies say.</b> In lab and workplace studies, frequent short breaks during screen work went together with less reported eye strain (<a href="https://doi.org/10.1080/001401300184297">Galinsky et al., 2000</a>; <a href="https://doi.org/10.1016/j.exer.2025.110463">Redondo et al., 2025</a>). The evidence for the exact 20-20-20 numbers is mixed (<a href="https://doi.org/10.1097/OPX.0000000000001971">Johnson &amp; Rosenfield, 2023</a>), and in one study the effect of break reminders faded a week after they stopped (<a href="https://doi.org/10.1016/j.clae.2022.101744">Talens-Estarelles et al., 2023</a>). That's why LookFar is built around a daily habit, not a rule.</p>
 </div></section>
 
-<section id="beat"><div class="wrap beat">
-  <div>
-    <span class="eyebrow">New · beat the reminder</span>
-    <h2>Get there before the buzz.</h2>
-    <p>Feel like a break a little early? Open LookFar up to 5 minutes before the next reminder, and the exercise starts at once. The watch skips that reminder, and the break lights up in bright lime on your stats. Ahead breaks count toward your streak, just like regular ones.</p>
-    <p class="kicker">The best reminder is the one you didn&rsquo;t need.</p>
-    <p>That&rsquo;s what a habit looks like: more lime, fewer buzzes.</p>
-  </div>
-  <div class="race" id="race" aria-live="polite">
-    <div class="clock"><span>next reminder in</span><b id="raceT">20:00</b></div>
-    <div class="track" aria-hidden="true"><span class="fill" id="raceFill"></span><span class="win"></span><span class="head" id="raceHead"></span></div>
-    <div class="marks"><span>last break</span><span>5 min window</span><span>buzz</span></div>
-    <div class="status" id="raceMsg">Demo: 20 minutes pass in 20 seconds. Try to open LookFar inside the lime window.</div>
-    <div class="ctas"><button class="btn" id="raceGo" type="button">Open LookFar</button><button class="btn ghost" id="raceReset" type="button">New round</button></div>
-    <div class="tally" id="raceTally" aria-label="Your breaks in this demo"></div>
-  </div>
-</div></section>
 
-<section><div class="wrap habit">
-  <div>
-    <span class="eyebrow">Your day on the wrist</span>
-    <h2>See the habit form.</h2>
-    <p>Open <b>Statistics</b> on the watch: every reminder of the day is a square. Lime is a break you took before the reminder, green is done, red is started but stopped, grey is no answer. Below it you see how much you did and your current streak. Swipe back through the last 30 days.</p>
-    <p>Nothing to sync, and nothing to sign up for.</p>
-  </div>
-  <figure style="margin:0">
-    <div class="face" role="img" aria-label="Statistics screen on the watch: 7 ahead, 14 done, 3 skipped, 3 missed, 77 percent done, streak 6">
-      <div class="day">&lt; Today</div>
-      <div class="hrs"><span>9</span><span>12</span><span>15</span><span>18</span></div>
-      <div class="grid" id="heat"></div>
-      <div class="sum"><span class="a">7 ahead</span>&nbsp; <span class="g">14 done</span><br><span class="r">3 skip</span>&nbsp; <span class="m">3 miss</span><br>77% done&nbsp;&nbsp; streak 6</div>
-    </div>
-    <div class="legend"><span><i style="background:#B6FF3B"></i>ahead</span><span><i style="background:#1E7B34"></i>done</span><span><i style="background:#E5484D"></i>stopped</span><span><i style="background:#7A7A7A"></i>no answer</span><span class="demo-tag">example day</span></div>
-  </figure>
-</div></section>
 
 <section id="try"><div class="wrap try">
   <div>
@@ -301,9 +365,12 @@ footer .mono{font-family:var(--mono);user-select:all}
     <span class="eyebrow">Install</span>
     <h2>Get it on the Connect IQ Store.</h2>
     <p style="color:var(--muted)">LookFar is free on the Connect IQ Store. Open the store page and install it from there, from the Connect IQ app on your phone, or from Garmin Express.</p>
-    <div class="ctas" style="margin-top:20px"><a class="btn" href="https://apps.garmin.com/en-US/apps/b9e480a3-38e2-4b7f-b9ad-464b3f1aca8e">Open in Connect IQ Store</a></div>
+    <div class="ctas" style="margin-top:20px"><a class="btn" href="https://apps.garmin.com/en-US/apps/b9e480a3-38e2-4b7f-b9ad-464b3f1aca8e" data-ev="footer_install_click">Open in Connect IQ Store</a></div>
+    <h3 id="watches" style="margin-top:28px">Works on these watches</h3>
+    <ul class="watches"><li>Venu 3 / 3S</li><li>Venu 4</li><li>vívoactive 5 / 6</li><li>Forerunner 265</li><li>Forerunner 245 / 245 Music</li><li>fēnix 8 / 8 Pro (AMOLED)</li><li>fēnix 9 / 9 Pro</li><li>fēnix E</li></ul>
   </div>
   <div>
+    <div class="qr" style="align-items:flex-start;text-align:left;margin-bottom:24px"><img src="store-qr.svg" alt="QR code linking to LookFar on the Connect IQ Store" width="164" height="164" loading="lazy"><span>Scan with your phone to open the store page.</span></div>
     <h3>Tell me how it goes</h3>
     <p style="color:var(--muted)">I'm looking for people who work at a screen to use it for a week and tell me what got in the way. Write to me and I'll reply myself:</p>
     <p class="mono note" style="font-size:.95rem;user-select:all">lookfar@aura88.tech</p>
@@ -317,7 +384,7 @@ footer .mono{font-family:var(--mono);user-select:all}
     <details><summary>Does it help?</summary><p>LookFar reminds you to take an eye-rest break and walks you through a short 20–40 second exercise on your Garmin watch. It&rsquo;s made for screen-heavy days, when eye strain builds up and your eyes feel tired. We don&rsquo;t promise any outcome for your eyes or health: it&rsquo;s a reminder and an exercise timer. Try it and tell us what doesn&rsquo;t work for you.</p></details>
     <details><summary>Is this the 20-20-20 rule?</summary><p>Partly. 20-20-20 is a well-known eye rest rule of thumb: every 20 minutes, look at something about 20 feet (6 metres) away for 20 seconds. LookFar uses 20 minutes as the default because it&rsquo;s easy to remember, and its Distance Focus exercise is all about looking far. But research on the exact numbers is mixed, and what seems to matter is taking short breaks often. So pick the interval you will actually keep, and change it anytime. We don&rsquo;t promise any outcome: LookFar reminds you to take the break and helps you keep the habit.</p></details>
     <details><summary>Will it buzz during my meetings?</summary><p>It buzzes only inside the active hours you set. In this version it doesn&rsquo;t detect meetings. If a buzz comes at a bad moment, answer No and nothing else happens. On your stats it shows as a grey square. Know a meeting is coming? Take your break a few minutes early and beat the reminder.</p></details>
-    <details><summary>Which watches does it support?</summary><p>Venu 3, Venu 3S and Venu 4, v&iacute;voactive 5 and 6, Forerunner 265, Forerunner 245 and 245 Music, and the AMOLED f&#275;nix 8, 8 Pro, 9, 9 Pro and f&#275;nix E (also spelled fenix and vivoactive). The full, current list is on the <a href="https://apps.garmin.com/en-US/apps/b9e480a3-38e2-4b7f-b9ad-464b3f1aca8e">store page</a>.</p></details>
+    <details id="faq-watches"><summary>Which watches does it support?</summary><p>Venu 3, Venu 3S and Venu 4, v&iacute;voactive 5 and 6, Forerunner 265, Forerunner 245 and 245 Music, and the AMOLED f&#275;nix 8, 8 Pro, 9, 9 Pro and f&#275;nix E (also spelled fenix and vivoactive). The full, current list is on the <a href="https://apps.garmin.com/en-US/apps/b9e480a3-38e2-4b7f-b9ad-464b3f1aca8e">store page</a>.</p></details>
     <details><summary>Does it use my heart rate or other sensors?</summary><p>No. LookFar uses only a timer and vibration. It doesn't depend on your movement, sleep or workouts.</p></details>
     <details><summary>Is it free?</summary><p>Yes, LookFar is free, with no ads and no account. A paid version may come later.</p></details>
     <details><summary>Is this a medical app?</summary><p>No. LookFar is a break reminder. It doesn't diagnose or treat anything. If something about your eyes worries you, see an eye care professional.</p></details>
@@ -327,11 +394,21 @@ footer .mono{font-family:var(--mono);user-select:all}
 
 <div class="wrap"><footer>
   <span>LookFar. I made it for myself, because I work at a screen all day.</span>
-  <span><a href="privacy.html">Privacy</a> · <span class="mono">lookfar@aura88.tech</span></span>
+  <span><a href="https://apps.garmin.com/en-US/apps/b9e480a3-38e2-4b7f-b9ad-464b3f1aca8e" data-ev="footer_install_click">Get LookFar</a> · <a href="privacy.html">Privacy</a> · <span class="mono">lookfar@aura88.tech</span></span>
 </footer></div>
 
 <script>
+// Analytics hook: page events go through lfTrack(name) only. No provider is connected, so this sends
+// nothing (Cloudflare Web Analytics counts page views and has no custom events). To connect a
+// privacy-friendly provider later, set window.lfAnalytics = function(name){...}; see
+// lookfar-garmin docs/site-analytics.md. Never pass health data (the discomfort rating) here.
+function lfTrack(name){try{if(typeof window.lfAnalytics==='function')window.lfAnalytics(name);}catch(e){}}
 (function(){
+  document.querySelectorAll('[data-ev]').forEach(el=>el.addEventListener('click',()=>lfTrack(el.dataset.ev)));
+  const fw=document.getElementById('faq-watches');if(fw)fw.addEventListener('toggle',()=>{if(fw.open)lfTrack('compatibility_check');});
+  // three example days (illustrative): a ahead, o done, s stopped, m no answer, . none
+  const cls0={a:'ah',o:'ok',s:'sk',m:'ms','.':''};
+  document.querySelectorAll('.mini[data-day]').forEach(g=>{[...g.dataset.day.padEnd(48,'.').slice(0,48)].forEach((ch,i)=>{const e=document.createElement('span');const c=g.dataset.day.padEnd(48,'.')[(i%12)*4+Math.floor(i/12)];if(cls0[c])e.className=cls0[c];g.appendChild(e);});});
   // hero countdown
   let h=18;const hn=document.getElementById('heroN');setInterval(()=>{h=h<=0?18:h-1;hn.textContent=h},1000);
 
@@ -344,27 +421,28 @@ footer .mono{font-family:var(--mono);user-select:all}
   const start=document.getElementById('start'),num=document.getElementById('num'),msg=document.getElementById('msg'),arc=document.getElementById('arc'),rate=document.getElementById('rate'),pre=document.getElementById('pre');
   const C=276.5;let t=null,ft=null;const dial=document.getElementById('dial');
   function run(){
-    clearInterval(t);clearTimeout(ft);dial.classList.remove('finale-on','smile');rate.hidden=true;pre.hidden=true;let n=20;num.textContent=n;msg.textContent='look at something far away';arc.style.strokeDashoffset=0;start.textContent='Restart';
+    lfTrack('eye_break_demo_start');clearInterval(t);clearTimeout(ft);dial.classList.remove('finale-on','smile');rate.hidden=true;pre.hidden=true;let n=20;num.textContent=n;msg.textContent='look at something far away';arc.style.strokeDashoffset=0;start.textContent='Restart';
     t=setInterval(()=>{n--;num.textContent=Math.max(n,0);arc.style.strokeDashoffset=C*(1-n/20);
       if(n<=0){clearInterval(t);dial.classList.add('finale-on');msg.textContent='squeeze your eyelids tight';
-        ft=setTimeout(()=>{dial.classList.add('smile');ft=setTimeout(()=>{dial.classList.remove('finale-on','smile');const nx=new Date(Date.now()+20*60000);pre.hidden=false;num.textContent=String(nx.getHours()).padStart(2,'0')+':'+String(nx.getMinutes()).padStart(2,'0');msg.textContent='for your next break';rate.hidden=false;start.textContent='Another break';},1000);},2000);}},1000);
+        ft=setTimeout(()=>{dial.classList.add('smile');ft=setTimeout(()=>{dial.classList.remove('finale-on','smile');const nx=new Date(Date.now()+20*60000);pre.hidden=false;num.textContent=String(nx.getHours()).padStart(2,'0')+':'+String(nx.getMinutes()).padStart(2,'0');msg.textContent='for your next break';rate.hidden=false;start.textContent='Another break';lfTrack('eye_break_demo_complete');},1000);},2000);}},1000);
   }
   start.addEventListener('click',run);
   document.getElementById('tryJump').addEventListener('click',()=>{document.getElementById('try').scrollIntoView({behavior:'smooth'});run();});
   // beat the reminder: 20 demo seconds = 20 minutes; the last 5 are the ahead window
   const go=document.getElementById('raceGo'),reset=document.getElementById('raceReset'),rT=document.getElementById('raceT'),rMsg=document.getElementById('raceMsg'),
         fill=document.getElementById('raceFill'),head=document.getElementById('raceHead'),tally=document.getElementById('raceTally'),race=document.getElementById('race');
-  const TOTAL=20000;let t0=0,raf=0,over=false;
+  const TOTAL=20000;let t0=0,raf=0,over=false,started=false;
   const fmt=ms=>{const s=Math.max(0,Math.ceil((TOTAL-ms)/1000*60));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
   function cell(c){const i=document.createElement('i');i.style.background=c;tally.appendChild(i);if(tally.children.length>12)tally.firstChild.remove();}
   function tick(){const e=performance.now()-t0;const f=Math.min(e/TOTAL,1);fill.style.width=(f*100)+'%';head.style.left='calc('+(f*100)+'% - 2px)';rT.textContent=fmt(e);
     if(f>=1){over=true;race.classList.remove('buzz');void race.offsetWidth;race.classList.add('buzz');rMsg.textContent='Bzz. "Time for a quick eye break?" You took it when asked: a green square. Not bad. Next round, try to beat it.';cell('#1E7B34');go.disabled=true;return;}
     raf=requestAnimationFrame(tick);}
-  function round(){cancelAnimationFrame(raf);over=false;go.disabled=false;t0=performance.now();rMsg.textContent='Demo: 20 minutes pass in 20 seconds. Try to open LookFar inside the lime window.';tick();}
+  function round(manual){started=!!manual;if(manual)lfTrack('beat_reminder_demo_start');cancelAnimationFrame(raf);over=false;go.disabled=false;t0=performance.now();rMsg.textContent='Demo: 20 minutes pass in 20 seconds. Try to open LookFar inside the lime window.';tick();}
   go.addEventListener('click',()=>{if(over)return;const e=performance.now()-t0;
     if(e<TOTAL*0.75){const m=Math.ceil((TOTAL*.75-e)/1000);rMsg.textContent='A bit early: the window opens 5 minutes before the buzz. About '+m+' more minute'+(m>1?'s':'')+'.';return;}
-    cancelAnimationFrame(raf);over=true;go.disabled=true;rMsg.innerHTML='<b>You beat the reminder.</b> The exercise starts right away, this buzz is skipped, and the square turns lime.';cell('#B6FF3B');});
-  reset.addEventListener('click',round);
+    cancelAnimationFrame(raf);over=true;go.disabled=true;lfTrack('beat_reminder_demo_complete');rMsg.innerHTML='<b>You beat the reminder.</b> The exercise starts right away, this buzz is skipped, and the square turns lime.';cell('#B6FF3B');});
+  reset.addEventListener('click',()=>round(true));
+  go.addEventListener('click',()=>{if(!started){started=true;lfTrack('beat_reminder_demo_start');}},{capture:true});
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){round();io.disconnect();}},{threshold:.4});io.observe(race);}else round();
 
   rate.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{rate.hidden=true;msg.textContent='thanks, noted';}));
